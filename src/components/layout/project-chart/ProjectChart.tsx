@@ -12,12 +12,16 @@ export default function ProjectChart() {
 
 	const chartData = selectedRange.value === "yearly" ? YEARLY_DATA : MONTHLY_DATA;
 
-	const formattedData: TChartDataPoint[] = chartData.map(point => (
-		{
-			value: point.value,
-			period: point.period.slice(0, 3),
-		}
-	))
+	let formattedData: TChartDataPoint[] = chartData;
+
+	if (selectedRange.value === "yearly") {
+		formattedData = chartData.map(point => (
+			{
+				value: point.value,
+				period: point.period.slice(0, 3),
+			}
+		))
+	}
 
 	return (
 		<div className="rounded-xl bg-white p-6 flex flex-col">
