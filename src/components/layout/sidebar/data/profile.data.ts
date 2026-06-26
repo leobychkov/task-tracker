@@ -1,6 +1,6 @@
-import type {IProfile} from "@/types/profile.types";
+import type {IUser} from "@/types/user.types";
 
-export const PROFILE: IProfile = {
+export const PROFILE: IUser = {
 	id: '1',
 	name: "Awe Std",
 	email: "awestd@gmail.com",

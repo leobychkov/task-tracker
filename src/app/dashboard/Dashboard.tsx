@@ -4,6 +4,7 @@ import Heading from "@/components/ui/Heading";
 import SearchField from "@/components/ui/search-field/SearchField";
 import ProjectStats from "@/components/layout/project-stats/ProjectStats";
 import ProjectChart from "@/components/layout/project-chart/ProjectChart";
+import LastTasks from "@/components/layout/last-tasks/LastTasks";
 
 export default function Dashboard() {
 	return (
@@ -19,6 +20,10 @@ export default function Dashboard() {
 					<ProjectStats />
 
 					<ProjectChart />
+				</div>
+
+				<div className="mt-10">
+					<LastTasks />
 				</div>
 			</div>
 

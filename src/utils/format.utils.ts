@@ -16,6 +16,13 @@ export function minutesToHours(totalMinutes: number): {hours: number, minutes: n
  * Возвращает нужное склонение слова для числа
  * @param value Значение, для которого нужно склонение слова
  * @param words Массив из трёх форм слова
+ * @param words[0] Слово для единственного числа
+ * @param words[2] Слово для 11-14
+ * @param words[3] Слово для множественного числа
+ *
+ * @example pluralForm(1, ["проект", "проекта", "проектов"]) -> "проект"
+ * @example pluralForm(3, ["проект", "проекта", "проектов"]) -> "проекта"
+ * @example pluralForm(6, ["проект", "проекта", "проектов"]) -> "проектов"
  */
 export function pluralForm(value: number, words: [string, string, string]) {
 	const absValue = Math.abs(value);
