@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import {SITE_NAME} from "@/constants";
+import Providers from "@/app/Providers";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const font = Poppins({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"]
 });
 
 export const metadata: Metadata = {
@@ -16,8 +18,15 @@ export const metadata: Metadata = {
   description: "Свой менеджер задач, а не Битрикс24",
   icons: {
     icon: "/images/favicon.svg",
-    apple: "",
-  }
+    shortcut: "/images/logo.svg",
+    apple: "/images/touch-icon-256x256.png",
+    other: {
+      rel: "touch-icons",
+      url: "/images/touch-icon-256x256.png",
+      sizes: "256x256",
+      type: "image/png",
+    }
+  },
 };
 
 export default function RootLayout({
@@ -28,9 +37,14 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${font.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col transition-colors">
+        <Providers>
+          {children}
+        </Providers>
+      </body>
     </html>
   );
 }
